@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk Buddy | 무료 체험 시작</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="trial-body">
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1 class="logo">Talk Buddy</h1>
+            <nav class="nav">
+                <a href="index.html#features">Features</a>
+                <a href="index.html#practice">Practice</a>
+                <a href="index.html#progress">Progress</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="trial-main">
+        <section class="trial-hero">
+            <div class="container trial-inner">
+                <div class="trial-content">
+                    <span class="tag">Free Trial Activated</span>
+                    <h2>AI와 함께 감정기반 중심 대화를 시작해보세요</h2>
+                    <p>방금 등록한 이메일로 이용 안내와 웰컴 가이드가 전송되었습니다. 아래 버튼을 눌러 체험 대시보드로 이동해 첫 미션을 진행해보세요.</p>
+                    <div class="trial-actions">
+                        <a href="index.html" class="button ghost">메인으로 돌아가기</a>
+                    </div>
+                </div>
+                <div class="trial-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">무료 체험 안내</span>
+                        <span class="panel-status">7-Day Trial</span>
+                    </div>
+                    <ul class="trial-list">
+                        <li class="day-entry">
+                            <div class="day-entry-header">
+                                <span class="day-entry-label">DAY 1</span>
+                                <button type="button" class="day-entry-button" data-scenario="wakeup_day1">입장하기</button>
+                            </div>
+                            <p class="day-entry-desc">나의 현재 감정 표현하기</p>
+                        </li>
+                        <li class="day-entry">
+                            <div class="day-entry-header">
+                                <span class="day-entry-label">DAY 2</span>
+                                <button type="button" class="day-entry-button" data-scenario="wakeup_day2">입장하기</button>
+                            </div>
+                            <p class="day-entry-desc">오늘의 기쁨과 행복 표현하기</p>
+                        </li>
+                        <li class="day-entry">
+                            <div class="day-entry-header">
+                                <span class="day-entry-label">DAY 3</span>
+                                <button type="button" class="day-entry-button" data-scenario="wakeup_day3">입장하기</button>
+                            </div>
+                            <p class="day-entry-desc">걱정과 불안 다루기</p>
+                        </li>
+                        <li class="day-entry">
+                            <div class="day-entry-header">
+                                <span class="day-entry-label">DAY 4</span>
+                                <button type="button" class="day-entry-button" data-scenario="wakeup_day4">입장하기</button>
+                            </div>
+                            <p class="day-entry-desc">감사와 만족 표현하기</p>
+                        </li>
+                        <li class="day-entry">
+                            <div class="day-entry-header">
+                                <span class="day-entry-label">DAY 5</span>
+                                <button type="button" class="day-entry-button" data-scenario="wakeup_day5">입장하기</button>
+                            </div>
+                            <p class="day-entry-desc">슬픔과 실망 다루기</p>
+                        </li>
+                        <li class="day-entry">
+                            <div class="day-entry-header">
+                                <span class="day-entry-label">DAY 6</span>
+                                <button type="button" class="day-entry-button" data-scenario="wakeup_day6">입장하기</button>
+                            </div>
+                            <p class="day-entry-desc">화 그리고 조절 표현하기</p>
+                        </li>
+                        <li class="day-entry">
+                            <div class="day-entry-header">
+                                <span class="day-entry-label">DAY 7</span>
+                                <button type="button" class="day-entry-button" data-scenario="wakeup_day7">입장하기</button>
+                            </div>
+                            <p class="day-entry-desc">총 감정 주제 정리하기</p>
+                        </li>
+                    </ul>
+                    <div id="day-backdrop" class="day-modal-backdrop" aria-hidden="true"></div>
+                    <div id="day-modal" class="day-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="day-modal-title">
+                        <div class="day-modal__content">
+                            <button id="day-close" type="button" class="day-modal__close" aria-label="창 닫기">✕</button>
+                            <span class="tag tag-small" id="day-modal-tag">Wake-up Talk</span>
+                            <h3 id="day-modal-title"></h3>
+                            <p id="day-modal-subtitle"></p>
+                            <div id="day-chat" class="day-chat-window" aria-live="polite"></div>
+                            <div class="day-input-row">
+                                <button id="day-voice-btn" type="button" class="voice-button" aria-pressed="false" title="음성으로 말하기">
+                                    <span aria-hidden="true">🎤</span>
+                                    <span class="sr-only">음성 입력</span>
+                                </button>
+                                <input id="day-input" type="text" autocomplete="off">
+                                <button id="day-send" type="button">보내기</button>
+                            </div>
+                            <p id="day-voice-status" class="day-voice-status" role="status" aria-live="assertive">🎤 음성 인식이 준비되었습니다. 마이크 버튼을 눌러 시작하세요.</p>
+                            <p id="day-complete" class="day-complete" hidden>Great job! 내일 새로운 Wake-up Talk이 열립니다.</p>
+                        </div>
+                    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <h4>Talk Buddy</h4>
+                <p>Everyday English Speaking Coach</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">이용약관</a>
+                <a href="#">개인정보 처리방침</a>
+                <a href="#">문의하기</a>
+            </div>
+            <p class="copyright">© 2025 Talk Buddy. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
